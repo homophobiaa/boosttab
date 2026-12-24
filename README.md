@@ -39,7 +39,7 @@ From then on, [updates arrive on their own](docs/UPDATES.md), each verified agai
 
 ## What it does
 
-| | |
+| Feature | What you get |
 |---|---|
 | **Boosts the whole tab** | It works on the tab's sound rather than on the page, so players, embeds and games all count. |
 | **A slider you want to grab** | Drag, scroll, use the arrow keys, or press a mark. 100% pulls gently, so you always find your way back. |
@@ -54,11 +54,11 @@ From then on, [updates arrive on their own](docs/UPDATES.md), each verified agai
 The percentage is how much the sound is amplified. How much louder it *feels* depends on how loud it was: nothing can go
 past the full volume of your computer, and much modern music is made to sit right at it.
 
-| At 600% | Gain | |
+| At 600% | Gain | Note |
 |---|---|---|
 | Quiet sound | up to 15.6 dB | the full six times |
-| A film-like mix | about 12 dB | |
-| Speech | about 11 dB | |
+| A film-like mix | about 12 dB | most of it |
+| Speech | about 11 dB | clearly louder |
 | Loud, modern music | about 7 dB | close to the most that is possible |
 
 Measured on test signals; 10 dB sounds roughly twice as loud. Instead of cutting the peaks off, which crackles, BoostTab
@@ -79,14 +79,7 @@ Volume boosters have a bad name: many ask to read every page you visit. This one
 
 ## How it works
 
-```mermaid
-flowchart LR
-  tab([Tab's sound]) --> gain[Volume]
-  gain --> limiter[Limiter]
-  limiter --> rounding[Rounds off peaks]
-  rounding --> out([Speakers])
-  popup[[Popup]] -. sets .-> gain
-```
+**Tab's sound** → volume → limiter → peaks rounded off → **speakers**
 
 The browser hands the tab's sound to a small hidden page, which plays it at the volume you chose. That is why it keeps going
 when the popup closes. The rest is in [ARCHITECTURE.md](ARCHITECTURE.md).
