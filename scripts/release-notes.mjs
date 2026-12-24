@@ -9,7 +9,13 @@ if (!section) {
   process.exit(1);
 }
 console.log(section.slice(section.indexOf("\n")).trim());
-console.log(
-  "\n### Install\n\nDownload the zip below, unpack it, and load the folder on your browser's extensions page. " +
-    "[Step by step](https://github.com/homophobiaa/boosttab/blob/main/docs/INSTALLATION.md).",
-);
+console.log(`
+### Install
+
+In PowerShell 7.4 or newer:
+
+\`\`\`powershell
+irm https://github.com/homophobiaa/boosttab/releases/latest/download/install.ps1 | iex
+\`\`\`
+
+Already installed? It updates itself.`);
