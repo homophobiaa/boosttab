@@ -63,4 +63,4 @@ if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`OK LucidVolume ${version}: ${files.length} files, permissions ${PERMISSIONS.join(", ")}`);
+console.log(`OK BoostTab ${version}: ${files.length} files, permissions ${PERMISSIONS.join(", ")}`);

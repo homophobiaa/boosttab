@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir release
           git archive --format=zip --mtime="$(git log -1 --format=%cI)" --add-file=LICENSE \
-            -o "release/lucidvolume-${GITHUB_REF_NAME#v}.zip" HEAD:extension
+            -o "release/boosttab-${GITHUB_REF_NAME#v}.zip" HEAD:extension
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with: { subject-path: 'release/*' }
       - name: Publish
@@ -38,4 +38,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
-            --title "LucidVolume ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+            --title "BoostTab ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag

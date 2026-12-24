@@ -34,7 +34,7 @@ await draw(
   640,
   `<body style="background:#1b1a1d;color:#f1eff3;font-family:'Segoe UI',system-ui,sans-serif">
     <div style="padding:70px 80px;height:640px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
-      <div><div style="font-size:84px;font-weight:600;letter-spacing:-.03em">LucidVolume</div>
+      <div><div style="font-size:84px;font-weight:600;letter-spacing:-.03em">BoostTab</div>
       <div style="font-size:32px;color:#a9a3b0;margin-top:6px">Volume booster. Any tab, up to 600%.</div></div>
       <div style="display:flex;align-items:center;justify-content:space-between;height:280px">${bars}</div>
     </div>`,

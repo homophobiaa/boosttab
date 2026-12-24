@@ -1,4 +1,4 @@
-# LucidVolume: guide for coding agents
+# BoostTab: guide for coding agents
 
 | Path | What |
 |---|---|

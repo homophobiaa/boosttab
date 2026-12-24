@@ -1,7 +1,7 @@
 # Security
 
 Please report a vulnerability privately through
-[GitHub security advisories](https://github.com/homophobiaa/lucidvolume/security/advisories/new). Only the latest
+[GitHub security advisories](https://github.com/homophobiaa/boosttab/security/advisories/new). Only the latest
 release is supported.
 
 ## What keeps it harmless
@@ -22,7 +22,7 @@ release is supported.
 2. Confirm that a download was built from this repository, with the [GitHub CLI](https://cli.github.com):
 
    ```powershell
-   gh attestation verify .\lucidvolume-1.0.0.zip --repo homophobiaa/lucidvolume
+   gh attestation verify .\boosttab-1.0.0.zip --repo homophobiaa/boosttab
    ```
 
 3. On the extensions page, open **Details**, then **Inspect views**, and watch the Network tab while you use it.

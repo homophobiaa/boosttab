@@ -1,4 +1,4 @@
-<h1><img src="assets/mark.svg" alt="" height="36"> LucidVolume: Volume Booster</h1>
+<h1><img src="assets/mark.svg" alt="" height="36"> BoostTab: Volume Booster</h1>
 
 Turn any browser tab up to 600%, or down to a whisper. Small enough to read in one sitting, and it has no way to
 send your data anywhere.
@@ -12,7 +12,7 @@ send your data anywhere.
 
 Chrome, Edge or another Chromium browser, version 116 or newer.
 
-1. Download `lucidvolume-X.Y.Z.zip` from the [latest release](https://github.com/homophobiaa/lucidvolume/releases/latest)
+1. Download `boosttab-X.Y.Z.zip` from the [latest release](https://github.com/homophobiaa/boosttab/releases/latest)
    and unpack it somewhere it can stay.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the folder.

@@ -11,5 +11,5 @@ if (!section) {
 console.log(section.slice(section.indexOf("\n")).trim());
 console.log(
   "\n### Install\n\nDownload the zip below, unpack it, and load the folder on your browser's extensions page. " +
-    "[Step by step](https://github.com/homophobiaa/lucidvolume/blob/main/docs/INSTALLATION.md).",
+    "[Step by step](https://github.com/homophobiaa/boosttab/blob/main/docs/INSTALLATION.md).",
 );

@@ -1,6 +1,6 @@
 # Privacy
 
-LucidVolume collects nothing, stores nothing and sends nothing. It has no server and makes no network request.
+BoostTab collects nothing, stores nothing and sends nothing. It has no server and makes no network request.
 
 ## What it touches
 
@@ -19,7 +19,7 @@ close the tab. Volumes are kept in memory and are gone when the browser closes.
 | `offscreen` | Keep playing the sound after the popup closes |
 
 For `tabCapture`, a browser may warn that an extension can "read and change all your data on all websites". The
-warning covers everything the permission could be used for. LucidVolume asks for sound only, has no access to page
+warning covers everything the permission could be used for. BoostTab asks for sound only, has no access to page
 contents, and has no host permissions.
 
 ## Removing everything

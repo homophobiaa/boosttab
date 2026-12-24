@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome. LucidVolume does one thing. Equalisers, accounts, telemetry, ads, and anything
+Issues and pull requests are welcome. BoostTab does one thing. Equalisers, accounts, telemetry, ads, and anything
 that needs another permission or the network are out of scope.
 
 1. `npm ci`, then load `extension/` on your browser's extensions page with Developer mode on.

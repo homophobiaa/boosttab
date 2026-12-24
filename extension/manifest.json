@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "LucidVolume: Volume Booster",
+  "name": "BoostTab: Volume Booster",
   "version": "1.0.0",
   "description": "Volume booster for any tab, up to 600%. No tracking, no ads, no network access.",
   "minimum_chrome_version": "116",
@@ -9,7 +9,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "LucidVolume",
+    "default_title": "BoostTab",
     "default_popup": "popup.html"
   },
   "icons": {
