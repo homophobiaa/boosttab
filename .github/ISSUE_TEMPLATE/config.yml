@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation help
+    url: https://github.com/homophobiaa/boosttab/blob/main/docs/INSTALLATION.md#if-something-is-wrong
+    about: The usual problems and what to do about them
+  - name: Report a vulnerability
+    url: https://github.com/homophobiaa/boosttab/security/advisories/new
+    about: Privately, please

@@ -3,6 +3,8 @@
 Issues and pull requests are welcome. BoostTab does one thing. Equalisers, accounts, telemetry, ads, and anything
 that needs another permission or the network are out of scope.
 
+By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md).
+
 1. `npm ci`, then load `extension/` on your browser's extensions page with Developer mode on.
 2. Make the change, with a check in `e2e/run.mjs` where behaviour changes.
 3. Run `npm run check` and `npm run e2e`. If you touched `windows/`, run `npm run test:windows`.

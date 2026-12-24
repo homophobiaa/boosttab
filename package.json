@@ -17,11 +17,13 @@
     "package": "node scripts/package.mjs",
     "e2e": "node e2e/run.mjs",
     "shots": "node e2e/shots.mjs",
+    "demo": "node e2e/demo.mjs",
     "brand": "node scripts/build-brand.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "fflate": "^0.8.4",
-    "puppeteer-core": "^26.3.0"
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6"
   }
 }

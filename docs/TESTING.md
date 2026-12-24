@@ -6,7 +6,8 @@
 | `npm run e2e` | The extension in a real browser, in five suites that run side by side |
 | `npm run e2e -- sound` | One suite |
 | `npm run test:windows` | Lint, then install, update, tampering, rollback, locking, downloads. Needs PowerShell 7.4, Pester 5 and PSScriptAnalyzer |
-| `npm run shots` | Pictures for the README, no checks |
+| `npm run shots` | Still pictures of the popup, no checks |
+| `npm run demo` | Films the animated demo in the README, frame by frame. Takes a few minutes |
 
 Suites: `sound` (measured loudness, popup, keyboard, dragging, quick clicks), `tabs` (several tabs, closing, reopening,
 no network), `limits` (clipping, loudness gained on loud music, untouched normal sound, a tab that is taken), `fullscreen`,

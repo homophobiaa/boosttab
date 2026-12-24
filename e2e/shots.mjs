@@ -9,7 +9,7 @@ const popup = await app.popup(page);
 await popup.evaluate(() => Object.defineProperty(window, "devicePixelRatio", { value: 2 }));
 for (const scheme of ["light", "dark"]) {
   await popup.emulateMediaFeatures([{ name: "prefers-color-scheme", value: scheme }]);
-  for (const volume of [100, 400]) {
+  for (const volume of [400]) {
     await popup.click(`button[data-volume="${volume}"]`);
     await popup.mouse.move(1, 1);
     await sleep(1200);
