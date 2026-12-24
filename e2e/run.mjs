@@ -1,5 +1,7 @@
 // Tests the extension in a real browser. Set BROWSER to test another one.
 // Suites run side by side, each in its own browser: node e2e/run.mjs [suite...]
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { launch, serve, sleep } from "./browser.mjs";
 
 const PEAK = 0.002;
@@ -194,6 +196,36 @@ const suites = {
     await sleep(1500);
     const after = await size();
     check("the window goes back afterwards", after === before, after);
+  },
+
+  async update({ app, page, check }) {
+    const running = (popup) => popup.evaluate("chrome.runtime.getManifest().version");
+    let popup = await app.popup(page);
+    const old = await running(popup);
+    await press(popup, 200);
+    await popup.waitForFunction("boosting");
+    await popup.close();
+
+    for (const file of ["manifest.json", "popup.html"]) {
+      const path = join(app.folder, file);
+      writeFileSync(path, readFileSync(path, "utf8").replace(`"${old}"`, '"99.0.0"'));
+    }
+    popup = await app.popup(page);
+    await popup.close();
+    await sleep(1500);
+    popup = await app.popup(page);
+    check("an update waits while a tab is boosted", (await running(popup)) === old);
+    check("and the boost goes on", await popup.evaluate("boosting"));
+
+    await press(popup, 100);
+    await popup.waitForFunction("queue.then(() => !boosting)");
+    await popup.close();
+    await sleep(2500);
+    popup = await app.popup(page);
+    check("it is taken over once nothing is boosted", (await running(popup)) === "99.0.0");
+    await press(popup, 200);
+    await popup.waitForFunction("boosting");
+    check("and boosting works after it", true);
   },
 };
 

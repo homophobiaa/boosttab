@@ -1,4 +1,5 @@
 // Fails if the extension asks for more, or can do more, than the documentation promises.
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -7,6 +8,7 @@ const expect = (ok, problem) => ok || problems.push(problem);
 
 const manifest = JSON.parse(read("extension/manifest.json"));
 const { version } = JSON.parse(read("package.json"));
+const ID = "pglnalgjnhpbfgpdonfgknomnbmnbdid";
 
 const PERMISSIONS = ["activeTab", "offscreen", "tabCapture"];
 const CSP =
@@ -17,6 +19,7 @@ const KEYS = [
   "content_security_policy",
   "description",
   "icons",
+  "key",
   "manifest_version",
   "minimum_chrome_version",
   "name",
@@ -29,6 +32,7 @@ const FILES = [
   "icons/16.png",
   "icons/32.png",
   "icons/48.png",
+  "icons/boosttab.ico",
   "manifest.json",
   "offscreen.html",
   "offscreen.js",
@@ -41,6 +45,11 @@ const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].s
 expect(same(manifest.permissions, PERMISSIONS), `permissions changed: ${manifest.permissions}`);
 expect(same(Object.keys(manifest), KEYS), `manifest fields changed: ${Object.keys(manifest)}`);
 expect(manifest.content_security_policy.extension_pages === CSP, "content security policy changed");
+const id = [...createHash("sha256").update(Buffer.from(manifest.key, "base64")).digest("hex").slice(0, 32)]
+  .map((c) => String.fromCharCode(97 + Number.parseInt(c, 16)))
+  .join("");
+expect(id === ID && read("windows/core.ps1").includes(`'${ID}'`), `extension ID changed: ${id}`);
+expect(read("extension/popup.html").includes(`data-version="${version}"`), "popup.html has another version");
 expect(manifest.version === version, `manifest ${manifest.version} but package.json ${version}`);
 expect(read("CHANGELOG.md").includes(`\n## ${version} - `), `CHANGELOG.md has no section for ${version}`);
 

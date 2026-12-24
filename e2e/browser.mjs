@@ -1,5 +1,5 @@
 // Starts a real browser with a throwaway profile and the extension loaded.
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -19,7 +19,10 @@ const KNOWN = [
 export async function launch({ load = true } = {}) {
   const executablePath = process.env.BROWSER || KNOWN.find((path) => existsSync(path));
   if (!executablePath) throw new Error("No browser found. Set BROWSER to its path.");
-  const profile = mkdtempSync(join(tmpdir(), "vb-"));
+  const profile = mkdtempSync(join(tmpdir(), "bt-"));
+  // A copy, so a test can replace files as the updater does.
+  const folder = mkdtempSync(join(tmpdir(), "bt-ext-"));
+  cpSync(extensionPath, folder, { recursive: true });
   const browser = await puppeteer.launch({
     executablePath,
     userDataDir: profile,
@@ -34,12 +37,20 @@ export async function launch({ load = true } = {}) {
       "--window-size=700,500",
     ],
   });
-  const id = load && (await browser.installExtension(extensionPath));
+  if (load) {
+    // Developer mode, as every installation has it. Without it Chrome drops the extension on a reload.
+    const page = await browser.newPage();
+    await page.goto("chrome://extensions");
+    await page.evaluate(() => chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true }));
+    await page.close();
+  }
+  const id = load && (await browser.installExtension(folder));
   const extension = typeof id === "string" ? (await browser.extensions()).get(id) : id;
 
   const find = async (file) => (await browser.waitForTarget((t) => t.url().endsWith(file))).asPage();
   return {
     browser,
+    folder,
     // Presses the toolbar button on `page`, as a person would. Only that grants access to the tab.
     async popup(page) {
       await page.bringToFront();
@@ -54,7 +65,9 @@ export async function launch({ load = true } = {}) {
     offscreen: () => find("/offscreen.html"),
     async close() {
       await browser.close();
-      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      for (const dir of [profile, folder]) {
+        rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      }
     },
   };
 }

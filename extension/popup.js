@@ -180,4 +180,9 @@ async function init() {
   choose(wanted);
 }
 
+// This file is newer than the running extension? Then an update is waiting; see background.js.
+if (document.documentElement.dataset.version !== chrome.runtime.getManifest().version) {
+  chrome.runtime.connect({ name: "updated" });
+}
+
 queue = init();
