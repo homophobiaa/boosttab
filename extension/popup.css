@@ -1,24 +1,29 @@
 :root {
   color-scheme: light dark;
-  --bg: #fbfaf8;
-  --text: #222025;
-  --muted: #66616c;
-  --quiet: #ddd8e0;
-  --well: #efecf0;
-  --accent: #c2410c;
-  --on-accent: #ffffff;
-  --spring: linear(0, 0.36 12%, 0.8 26%, 1.02 40%, 1.06 50%, 1.01 72%, 1);
+  --bg: #ffffff;
+  --text: #1c1a1f;
+  --muted: #6d6873;
+  --well: #edeaef;
+  --hover: #f3f1f5;
+  --edge: rgb(28 26 31 / 8%);
+  --dots: rgb(28 26 31 / 22%);
+  --handle: #ffffff;
+  --grip: #c9c4ce;
+  --spring: linear(0, 0.36 12%, 0.8 26%, 1.03 40%, 1.07 50%, 1.01 72%, 1);
+  --thumb: 34px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1a1d;
-    --text: #f1eff3;
-    --muted: #a9a3b0;
-    --quiet: #3d3a43;
-    --well: #28262c;
-    --accent: #fb8a4c;
-    --on-accent: #1b1a1d;
+    --bg: #17161a;
+    --text: #f5f3f7;
+    --muted: #9c96a3;
+    --well: #29272e;
+    --hover: #26242b;
+    --edge: rgb(255 255 255 / 7%);
+    --dots: rgb(255 255 255 / 24%);
+    --handle: #fbf9fd;
+    --grip: #b3adb9;
   }
 }
 
@@ -27,68 +32,184 @@
 }
 
 body {
-  width: 300px;
+  width: 344px;
   margin: 0;
-  padding: 18px;
+  padding: 14px 16px 16px;
   background: var(--bg);
   color: var(--text);
-  font: 13px / 1.4 system-ui, sans-serif;
+  font: 13px / 1.4 "Segoe UI Variable Text", system-ui, sans-serif;
   user-select: none;
 }
 
 header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-label {
+  align-items: center;
+  gap: 8px;
   color: var(--muted);
 }
 
-output {
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+#tab {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* The crescendo: bars that grow with the volume. The real slider lies on top, invisible. */
-#meter {
-  position: relative;
-  height: 84px;
-  margin: 14px 0 16px;
-  border-radius: 8px;
-}
+/* ---- The number, between mute and reset ---- */
 
-#bars {
+#reading {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin: 10px 0 14px;
+}
+
+output {
+  display: flex;
+  align-items: flex-start;
+  font: 650 64px / 1 "Segoe UI Variable Display", system-ui, sans-serif;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+output i {
+  margin: 8px 0 0 4px;
+  color: var(--muted);
+  font-size: 24px;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+#mute,
+#reset {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--well);
+  color: var(--text);
+  transition: background-color 140ms, transform 300ms var(--spring), opacity 200ms;
+}
+
+#mute:hover,
+#reset:hover {
+  background: color-mix(in srgb, var(--well), var(--text) 9%);
+}
+
+#mute:active,
+#reset:active {
+  transform: scale(0.9);
+}
+
+#reset[disabled] {
+  opacity: 0;
+  transform: scale(0.7) rotate(120deg);
+  pointer-events: none;
+}
+
+button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#mute path:first-child {
+  fill: currentcolor;
+}
+
+.wave,
+.cross {
+  transition: opacity 160ms;
+}
+
+.cross,
+[data-level="0"] .wave,
+[data-level="1"] .two {
+  opacity: 0;
+}
+
+[data-level="0"] .cross {
+  opacity: 1;
+}
+
+/* ---- The slider. The real one lies on top, invisible, so keys and screen readers work. ---- */
+
+#control {
+  position: relative;
+  height: 60px;
+}
+
+#track {
+  position: absolute;
+  inset: 8px 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* One gradient across the whole track, uncovered as the volume rises: it gets hotter, not longer. */
+#fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ffc03d, #ff8a3d 34%, #fb4b3f 72%, #e51e55);
+  clip-path: inset(0 100% 0 0);
+}
+
+#wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
 }
 
-#bars i {
-  width: 4px;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--quiet);
-  transition: background-color 120ms;
-}
-
-#bars i.on {
-  background: var(--accent);
-}
-
-#playhead {
+#handle {
   position: absolute;
   top: 0;
-  left: -1.5px;
-  width: 3px;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--text);
+  left: 0;
+  width: var(--thumb);
+  height: 60px;
+  will-change: transform;
+}
+
+#handle::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--grip), var(--grip)) calc(50% - 3px) 50% / 2px 18px no-repeat,
+    linear-gradient(var(--grip), var(--grip)) calc(50% + 3px) 50% / 2px 18px no-repeat,
+    var(--handle);
+  box-shadow: 0 0 0 1px rgb(20 10 20 / 8%), 0 2px 5px rgb(20 10 20 / 22%), 0 6px 16px rgb(20 10 20 / 16%);
+  transition: transform 340ms var(--spring), box-shadow 200ms;
+}
+
+#control:hover #handle::before {
+  transform: scale(1.06);
+}
+
+#control.held #handle::before {
+  transform: scale(1.12, 1.04);
+  box-shadow: 0 0 0 1px rgb(20 10 20 / 8%), 0 4px 10px rgb(20 10 20 / 28%), 0 10px 26px rgb(20 10 20 / 24%);
+}
+
+#control:has(:focus-visible) #handle::before {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 #slider {
@@ -98,73 +219,83 @@ output {
   height: 100%;
   margin: 0;
   opacity: 0;
-  cursor: ew-resize;
-}
-
-#slider::-webkit-slider-thumb {
-  appearance: none;
-  width: 1px;
-  height: 84px;
+  cursor: grab;
 }
 
 #slider,
 #slider::-webkit-slider-runnable-track {
   appearance: none;
+  height: 60px;
 }
 
-#meter:has(:focus-visible) #playhead {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+#slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 60px;
 }
 
-#presets {
+#control.held #slider {
+  cursor: grabbing;
+}
+
+/* ---- Marks under the slider, each a button ---- */
+
+#marks {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--well);
+  height: 32px;
+  margin: 2px calc(var(--thumb) / 2) 0;
 }
 
-#pill {
+#marks button {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 32px;
+  margin-left: -21px;
+  padding: 9px 0 0;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  transition: color 160ms, background-color 160ms;
+}
+
+#marks button::before {
+  content: "";
   position: absolute;
   top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / 4);
-  border-radius: 7px;
-  background: var(--accent);
-  opacity: 0;
-  transition: transform 380ms var(--spring), opacity 160ms;
+  left: 50%;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: currentcolor;
+  opacity: 0.5;
 }
 
-button {
-  position: relative;
-  padding: 7px 0;
-  border: 0;
-  border-radius: 7px;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: color 160ms;
-}
-
-button:hover {
+#marks button:hover {
+  background: var(--hover);
   color: var(--text);
 }
 
-button[aria-pressed="true"] {
-  color: var(--on-accent);
+#marks button[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 650;
 }
 
-button:focus-visible {
+#marks button[aria-pressed="true"]::before {
+  height: 6px;
+  background: #fb5a3f;
+  opacity: 1;
+}
+
+:is(#mute, #reset, #marks button):focus-visible {
   outline: 2px solid var(--text);
-  outline-offset: -2px;
+  outline-offset: 1px;
 }
 
 #message {
-  margin: 12px 0 0;
+  margin: 10px 2px 0;
   color: var(--muted);
 }
 
@@ -173,7 +304,8 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before {
     transition: none !important;
   }
 }

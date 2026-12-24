@@ -7,21 +7,37 @@
   </head>
   <body>
     <header>
-      <label for="slider">Tab volume</label>
-      <output id="value" for="slider">100%</output>
+      <img src="icons/mark.svg" alt="" width="20" height="20">
+      <span id="tab">This tab</span>
     </header>
-    <div id="meter">
-      <div id="bars" aria-hidden="true"></div>
-      <div id="playhead" aria-hidden="true"></div>
-      <input id="slider" type="range" min="0" max="600" step="5" value="100" autofocus>
+
+    <div id="reading">
+      <button id="mute" type="button" aria-label="Mute" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+          <path class="wave one" d="M15 9.6a3.4 3.4 0 0 1 0 4.8" />
+          <path class="wave two" d="M17.6 7a7 7 0 0 1 0 10" />
+          <path class="cross" d="m15.5 9.8 4.6 4.6m0-4.6-4.6 4.6" />
+        </svg>
+      </button>
+      <output id="value" for="slider"><span id="number">100</span><i>%</i></output>
+      <button id="reset" type="button" aria-label="Back to 100%">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.2 8.2A7.4 7.4 0 1 1 4.6 12.8M6 4.4v4.1h4.1" />
+        </svg>
+      </button>
     </div>
-    <div id="presets">
-      <div id="pill" aria-hidden="true"></div>
-      <button type="button" data-volume="100">Normal</button>
-      <button type="button" data-volume="200">200%</button>
-      <button type="button" data-volume="400">400%</button>
-      <button type="button" data-volume="600">600%</button>
+
+    <div id="control">
+      <div id="track" aria-hidden="true">
+        <div id="fill"></div>
+        <canvas id="wave"></canvas>
+      </div>
+      <div id="handle" aria-hidden="true"></div>
+      <input id="slider" type="range" min="0" max="600" step="1" value="100" aria-label="Tab volume" autofocus>
     </div>
+
+    <div id="marks"></div>
     <p id="message" role="status"></p>
     <script src="popup.js"></script>
   </body>

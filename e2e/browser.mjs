@@ -59,7 +59,32 @@ export async function launch({ load = true } = {}) {
       // Look on a timer. The default waits for a drawn frame, which a busy computer can hold up.
       const wait = popup.waitForFunction.bind(popup);
       popup.waitForFunction = (what, options) => wait(what, { polling: 100, ...options });
-      await popup.waitForFunction("queue.then(() => tabId !== undefined)");
+      await popup
+        .waitForFunction("queue.then(() => tabId !== undefined)", { timeout: 10000 })
+        .catch(async (error) => {
+          // Say which call the popup is waiting for.
+          const answer = popup.evaluate(async () => {
+            const ask = (call) =>
+              Promise.race([
+                call.then(
+                  (value) => JSON.stringify(value)?.slice(0, 80) ?? "done",
+                  (e) => `error ${e.message}`,
+                ),
+                new Promise((done) => setTimeout(done, 1000, "NO ANSWER")),
+              ]);
+            return JSON.stringify({
+              tabId,
+              message: message.textContent,
+              startup: await ask(queue),
+              tab: await ask(
+                chrome.tabs.query({ active: true, currentWindow: true }).then((t) => t.map((x) => x.id)),
+              ),
+              offscreen: await ask(offscreenExists()),
+              get: await ask(send("get")),
+            });
+          });
+          throw new Error(`Popup not ready: ${await Promise.race([answer, sleep(6000)])}`, { cause: error });
+        });
       return popup;
     },
     offscreen: () => find("/offscreen.html"),

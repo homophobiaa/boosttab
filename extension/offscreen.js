@@ -63,7 +63,7 @@ function bands({ tabId, count }) {
   if (!tab) return null;
   const levels = new Uint8Array(tab.meter.frequencyBinCount);
   tab.meter.getByteFrequencyData(levels);
-  return Array.from({ length: count }, (_, i) => levels[Math.round(1.5 * 1.14 ** i)] / 255);
+  return Array.from({ length: count }, (_, i) => levels[Math.round(1 + 1.1 ** i)] / 255);
 }
 
 async function handle(request) {

@@ -12,7 +12,7 @@ const ID = "pglnalgjnhpbfgpdonfgknomnbmnbdid";
 
 const PERMISSIONS = ["activeTab", "offscreen", "tabCapture"];
 const CSP =
-  "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'";
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'";
 const KEYS = [
   "action",
   "background",
@@ -33,6 +33,7 @@ const FILES = [
   "icons/32.png",
   "icons/48.png",
   "icons/boosttab.ico",
+  "icons/mark.svg",
   "manifest.json",
   "offscreen.html",
   "offscreen.js",

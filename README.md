@@ -1,11 +1,11 @@
-<h1><img src="assets/mark.svg" alt="" height="36"> BoostTab: Volume Booster</h1>
+<h1><img src="assets/mark.svg" alt="" height="44"> BoostTab: Volume Booster</h1>
 
 Turn any browser tab up to 600%, or down to a whisper. Small enough to read in one sitting, and it has no way to
 send your data anywhere.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark-400.png">
-  <img src="docs/images/light-400.png" alt="The popup at 400%: a row of bars that grows with the volume, and four presets" width="300">
+  <img src="docs/images/light-400.png" alt="The popup at 400%: a wide slider with a handle, the sound moving inside it, and marks from 0 to 600" width="344">
 </picture>
 
 ## Install
@@ -27,9 +27,9 @@ The installer copies what you need and tells you when. A double-click installer,
 ## What it does
 
 - **Boosts the whole tab.** It works on the tab's sound rather than on the page, so players, embeds and games all count.
-- **0 to 600%.** Drag, use the arrow keys, or press a preset. Each tab has its own volume.
+- **0 to 600%.** Drag, scroll, use the arrow keys, or press a mark. Mute and reset are one click. Each tab has its own volume.
 - **Limits distortion.** A limiter holds back peaks that would otherwise clip.
-- **Moves with the sound.** The bars follow what is playing. Reduced motion is respected.
+- **Moves with the sound.** What is playing moves inside the slider. Reduced motion is respected.
 - **Keeps full screen working**, which boosting a tab would otherwise break.
 - **Lets go.** Press **Normal** and the extension stops touching the tab.
 

@@ -1,15 +1,19 @@
 # Design
 
-One idea: a crescendo. Bars that grow from left to right are the logo, the slider and the picture of the sound.
+One idea: a slider you want to grab.
 
-- **The slider is the hero.** A real range input lies invisibly over the bars, so the keyboard and screen readers work.
-- **Motion has a cause.** The playhead is a spring that chases the chosen volume. Bars under it follow the sound. Nothing
-  moves for decoration, and nothing waits: the volume changes at once and the picture catches up.
-- **One accent**, orange, for what is on. Everything else is neutral. Light and dark follow the system.
-- **Numbers** use tabular figures so they don't jump.
-- **Reduced motion** jumps straight to the result.
-- **Words** are plain and short. No emoji.
+- **The slider is the hero.** A thick track and a large handle that lifts under the pointer. The whole track can be pressed.
+  A real range input lies invisibly on top, so the keyboard and screen readers work.
+- **Louder is hotter.** One gradient spans the track, from amber to crimson. Raising the volume uncovers it; it never
+  stretches. It is the only strong colour in the popup.
+- **Motion has a cause.** A press makes the handle glide on a spring; while dragging it sticks to the pointer. The sound of
+  the tab moves inside the track. Nothing waits: the volume changes at once and the picture catches up.
+- **Forgiving.** The marks pull gently while dragging, 100% the most. Mute remembers where it was.
+- **The number is large** and uses tabular figures so it doesn't jump.
+- **Reduced motion** jumps straight to the result and keeps the sound still.
+- **Words** are plain and few. No emoji.
 
-Avoid: gradients, glows, speaker clip art, badges, more than one row of controls.
+**The logo** is a speaker split by a lightning bolt: volume, boosted. The gap between them keeps it readable at 16 px, on
+light and dark. It has no container.
 
 `npm run brand` draws the icons from `assets/mark.svg`. `npm run shots` takes the pictures in `docs/images`.

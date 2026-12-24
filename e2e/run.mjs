@@ -8,7 +8,10 @@ const PEAK = 0.002;
 const near = (value, target, slack = 0.05) => Math.abs(value / target - 1) < slack;
 
 const press = (popup, volume) => popup.click(`button[data-volume="${volume}"]`);
-const text = (popup) => popup.$eval("#value", (e) => e.textContent);
+const text = async (popup) => {
+  await popup.waitForFunction("queue.then(() => shown === wanted)");
+  return popup.$eval("#value", (e) => e.textContent.trim());
+};
 // Peak of what comes out of the volume stage, compared with what the page plays.
 const boost = async (offscreen, index = 0) =>
   (await offscreen.evaluate(async (n) => {
@@ -61,14 +64,30 @@ const suites = {
     await sleep(600);
     check("arrow keys work", (await text(popup)) === "595%", await text(popup));
 
-    const box = await (await popup.$("#meter")).boundingBox();
-    await popup.mouse.move(box.x + box.width * 0.9, box.y + 40);
+    const box = await (await popup.$("#control")).boundingBox();
+    await popup.mouse.move(box.x + box.width * 0.9, box.y + 30);
     await popup.mouse.down();
-    await popup.mouse.move(box.x + box.width * 0.5, box.y + 40, { steps: 12 });
+    await popup.mouse.move(box.x + box.width * 0.5, box.y + 30, { steps: 12 });
     await popup.mouse.up();
     await sleep(700);
     const dragged = Number.parseInt(await text(popup), 10);
-    check("dragging follows the pointer", Math.abs(dragged - 300) <= 5, `${dragged}%`);
+    check("dragging follows the pointer", Math.abs(dragged - 300) <= 6, `${dragged}%`);
+
+    // Letting go near 100% lands on it, and mute remembers where it was.
+    await popup.mouse.move(box.x + box.width * 0.5, box.y + 30);
+    await popup.mouse.down();
+    await popup.mouse.move(box.x + 17 + ((box.width - 34) * 106) / 600, box.y + 30, { steps: 12 });
+    await popup.mouse.up();
+    await sleep(700);
+    check("100% is easy to hit by dragging", (await text(popup)) === "100%", await text(popup));
+    await press(popup, 300);
+    await popup.click("#mute");
+    await sleep(700);
+    level = await boost(offscreen);
+    check("mute is silent", (await text(popup)) === "0%" && level < 0.01, level.toFixed(2));
+    await popup.click("#mute");
+    await sleep(700);
+    check("and goes back", (await text(popup)) === "300%", await text(popup));
 
     for (const volume of [100, 600, 100, 200, 100, 400, 200, 600]) {
       await popup.$eval(`button[data-volume="${volume}"]`, (b) => b.click());
