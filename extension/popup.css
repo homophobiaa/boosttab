@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf8;
+  --text: #222025;
+  --muted: #66616c;
+  --quiet: #ddd8e0;
+  --well: #efecf0;
+  --accent: #c2410c;
+  --on-accent: #ffffff;
+  --spring: linear(0, 0.36 12%, 0.8 26%, 1.02 40%, 1.06 50%, 1.01 72%, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a1d;
+    --text: #f1eff3;
+    --muted: #a9a3b0;
+    --quiet: #3d3a43;
+    --well: #28262c;
+    --accent: #fb8a4c;
+    --on-accent: #1b1a1d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px / 1.4 system-ui, sans-serif;
+  user-select: none;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+label {
+  color: var(--muted);
+}
+
+output {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The crescendo: bars that grow with the volume. The real slider lies on top, invisible. */
+#meter {
+  position: relative;
+  height: 84px;
+  margin: 14px 0 16px;
+  border-radius: 8px;
+}
+
+#bars {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+#bars i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--quiet);
+  transition: background-color 120ms;
+}
+
+#bars i.on {
+  background: var(--accent);
+}
+
+#playhead {
+  position: absolute;
+  top: 0;
+  left: -1.5px;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+#slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+#slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 84px;
+}
+
+#slider,
+#slider::-webkit-slider-runnable-track {
+  appearance: none;
+}
+
+#meter:has(:focus-visible) #playhead {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+#presets {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--well);
+}
+
+#pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 7px;
+  background: var(--accent);
+  opacity: 0;
+  transition: transform 380ms var(--spring), opacity 160ms;
+}
+
+button {
+  position: relative;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 160ms;
+}
+
+button:hover {
+  color: var(--text);
+}
+
+button[aria-pressed="true"] {
+  color: var(--on-accent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+#message {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+#message:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

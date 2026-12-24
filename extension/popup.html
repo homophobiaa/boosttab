@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>LucidVolume</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <label for="slider">Tab volume</label>
+      <output id="value" for="slider">100%</output>
+    </header>
+    <div id="meter">
+      <div id="bars" aria-hidden="true"></div>
+      <div id="playhead" aria-hidden="true"></div>
+      <input id="slider" type="range" min="0" max="600" step="5" value="100" autofocus>
+    </div>
+    <div id="presets">
+      <div id="pill" aria-hidden="true"></div>
+      <button type="button" data-volume="100">Normal</button>
+      <button type="button" data-volume="200">200%</button>
+      <button type="button" data-volume="400">400%</button>
+      <button type="button" data-volume="600">600%</button>
+    </div>
+    <p id="message" role="status"></p>
+    <script src="popup.js"></script>
+  </body>
+</html>
