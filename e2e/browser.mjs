@@ -56,35 +56,16 @@ export async function launch({ load = true } = {}) {
       await page.bringToFront();
       await page.triggerExtensionAction(extension);
       const popup = await find("/popup.html");
-      // Look on a timer. The default waits for a drawn frame, which a busy computer can hold up.
-      const wait = popup.waitForFunction.bind(popup);
-      popup.waitForFunction = (what, options) => wait(what, { polling: 100, ...options });
-      await popup
-        .waitForFunction("queue.then(() => tabId !== undefined)", { timeout: 10000 })
-        .catch(async (error) => {
-          // Say which call the popup is waiting for.
-          const answer = popup.evaluate(async () => {
-            const ask = (call) =>
-              Promise.race([
-                call.then(
-                  (value) => JSON.stringify(value)?.slice(0, 80) ?? "done",
-                  (e) => `error ${e.message}`,
-                ),
-                new Promise((done) => setTimeout(done, 1000, "NO ANSWER")),
-              ]);
-            return JSON.stringify({
-              tabId,
-              message: message.textContent,
-              startup: await ask(queue),
-              tab: await ask(
-                chrome.tabs.query({ active: true, currentWindow: true }).then((t) => t.map((x) => x.id)),
-              ),
-              offscreen: await ask(offscreenExists()),
-              get: await ask(send("get")),
-            });
-          });
-          throw new Error(`Popup not ready: ${await Promise.race([answer, sleep(6000)])}`, { cause: error });
-        });
+      // Puppeteer's own wait gives up without a word if its first look comes before the script has loaded.
+      popup.waitForFunction = async (what, { timeout = 15000 } = {}) => {
+        let seen;
+        for (const end = Date.now() + timeout; Date.now() < end; await sleep(100)) {
+          seen = await popup.evaluate(what).catch((error) => error.message);
+          if (seen === true) return;
+        }
+        throw new Error(`Waited ${timeout} ms for ${what}, got ${seen}`);
+      };
+      await popup.waitForFunction("queue.then(() => tabId !== undefined)");
       return popup;
     },
     offscreen: () => find("/offscreen.html"),
