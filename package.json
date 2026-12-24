@@ -1,0 +1,24 @@
+{
+  "name": "lucidvolume",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn any browser tab up to 600%. No tracking, no ads, no network access.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run lint && npm run validate",
+    "e2e": "node e2e/run.mjs",
+    "shots": "node e2e/shots.mjs",
+    "brand": "node scripts/build-brand.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "puppeteer-core": "^26.3.0"
+  }
+}
