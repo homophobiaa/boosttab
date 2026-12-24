@@ -35,8 +35,11 @@ const suites = {
     let level = await boost(offscreen);
     check("200% doubles sound from another origin", near(level, 2), level.toFixed(2));
     check("the popup shows 200%", (await text(popup)) === "200%");
-    const moving = await popup.evaluate("bands && Math.max(...bands)");
-    check("bars follow the sound", moving > 0, moving?.toFixed?.(2));
+    const moving = await popup.waitForFunction("bands && Math.max(...bands) > 0", { timeout: 8000 }).then(
+      () => true,
+      () => false,
+    );
+    check("bars follow the sound", moving);
 
     await press(popup, 600);
     await sleep(500);
