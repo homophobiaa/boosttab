@@ -1,0 +1,13 @@
+# Contributing
+
+Issues and pull requests are welcome. LucidVolume does one thing. Equalisers, accounts, telemetry, ads, and anything
+that needs another permission or the network are out of scope.
+
+1. `npm ci`, then load `extension/` on your browser's extensions page with Developer mode on.
+2. Make the change, with a check in `e2e/run.mjs` where behaviour changes.
+3. Run `npm run check` and `npm run e2e`.
+4. For visual changes, read [DESIGN.md](DESIGN.md), run `npm run shots`, and look at light and dark.
+5. Update the document that describes what you changed, and add a line to `CHANGELOG.md`.
+
+Structure and conventions are in [AGENTS.md](AGENTS.md). Contributions are accepted under the project's licence, GPL
+version 3.
