@@ -45,6 +45,9 @@ export async function launch({ load = true } = {}) {
       await page.bringToFront();
       await page.triggerExtensionAction(extension);
       const popup = await find("/popup.html");
+      // Look on a timer. The default waits for a drawn frame, which a busy computer can hold up.
+      const wait = popup.waitForFunction.bind(popup);
+      popup.waitForFunction = (what, options) => wait(what, { polling: 100, ...options });
       await popup.waitForFunction("queue.then(() => tabId !== undefined)");
       return popup;
     },

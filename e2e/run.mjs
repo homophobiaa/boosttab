@@ -28,6 +28,10 @@ const suites = {
     const contexts = () => popup.evaluate("offscreenExists()");
     check("does nothing until asked", (await contexts()) === false);
 
+    // Windows Server asks for reduced motion, so don't depend on the computer's own setting.
+    const motion = (value) => popup.emulateMediaFeatures([{ name: "prefers-reduced-motion", value }]);
+    await motion("no-preference");
+
     await press(popup, 200);
     const offscreen = await app.offscreen();
     await popup.waitForFunction("boosting");
@@ -40,6 +44,10 @@ const suites = {
       () => false,
     );
     check("bars follow the sound", moving);
+    await motion("reduce");
+    await sleep(300);
+    check("bars keep still with reduced motion", (await popup.evaluate("bands")) === null);
+    await motion("no-preference");
 
     await press(popup, 600);
     await sleep(500);
