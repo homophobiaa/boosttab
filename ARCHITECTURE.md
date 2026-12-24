@@ -9,7 +9,7 @@ background.js  --window-----+
 | File | Job | Lives |
 |---|---|---|
 | `popup.js` | Shows the volume, asks the browser for the tab's sound | While the popup is open |
-| `offscreen.js` | Plays the sound: source, gain, limiter, trim, speakers | From the first boost until the browser closes |
+| `offscreen.js` | Plays the sound: source, gain, limiter, rounding, speakers | From the first boost until the browser closes |
 | `background.js` | Keeps full screen working, takes over updates | A moment, when the browser wakes it |
 | `windows/*.ps1` | Install, update and uninstall. `core.ps1` is shared, and inlined into the installer | While they run |
 
@@ -26,6 +26,9 @@ background.js  --window-----+
 - **Updates without the network.** The popup compares its own version with the running one and tells `background.js`.
   Between an update and the reload, a new popup talks to old scripts, so keep the messages between them compatible.
 - **A fixed `key`** in the manifest gives every installation the same extension ID, which the updater checks.
-- **Trim.** The browser's compressor adds makeup gain, 1.14 dB with these settings. The trim removes it. Change the
-  limiter and the trim together; the `limits` tests check both.
+- **Loud, not just limited.** Loud music already touches full volume, so a limiter alone turns the boost straight back
+  down: 1.0.0 gained under 3 dB on it at 600%. Now the limiter steps in 6 dB later and a curve rounds off the peaks in
+  between. Quiet sound passes through both untouched.
+- **Makeup gain.** The browser's compressor adds some of its own, 3.42 dB with these settings, and `after` removes it.
+  Change them together; the `limits` tests check it.
 - **One job at a time.** The popup queues its work, so quick clicks cannot overtake each other.

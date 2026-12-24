@@ -182,6 +182,32 @@ const suites = {
     check("the limiter leaves normal sound alone", near(peaks.normal, 0.5, 0.02), peaks.normal.toFixed(3));
     check("the limiter leaves boosted quiet sound alone", near(peaks.soft, 0.6, 0.02), peaks.soft.toFixed(3));
 
+    // Dense, loud sound, like modern music: the hardest to make louder. A limiter alone gains under 3 dB.
+    const gained = await offscreen.evaluate(async () => {
+      const run = async (volume) => {
+        const context = new OfflineAudioContext(1, 96000, 48000);
+        const buffer = context.createBuffer(1, 96000, 48000);
+        const samples = buffer.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) {
+          const t = i / 48000;
+          const beat = t % 0.5;
+          const kick = Math.sin(2 * Math.PI * 55 * beat) * Math.exp(-beat * 9);
+          let chord = 0;
+          for (const f of [110, 220, 277, 330, 440, 660, 880]) chord += Math.sin(2 * Math.PI * f * t + f) / 5;
+          samples[i] = 0.97 * Math.tanh(1.3 * (0.9 * kick + 0.7 * chord));
+        }
+        const source = new AudioBufferSourceNode(context, { buffer });
+        connect(context, source, volume);
+        source.start();
+        const out = (await context.startRendering()).getChannelData(0).slice(24000);
+        return { peak: Math.max(...out.map(Math.abs)), power: out.reduce((sum, x) => sum + x * x, 0) };
+      };
+      const [normal, full] = [await run(100), await run(600)];
+      return { db: 10 * Math.log10(full.power / normal.power), peak: full.peak };
+    });
+    check("600% makes even loud music clearly louder", gained.db > 5, `${gained.db.toFixed(1)} dB`);
+    check("without going past full volume", gained.peak < 1, gained.peak.toFixed(2));
+
     // Hold the tab's sound the way another extension would, then ask for it again.
     popup = await app.popup(page);
     await press(popup, 200);

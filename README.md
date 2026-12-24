@@ -28,7 +28,7 @@ The installer copies what you need and tells you when. A double-click installer,
 
 - **Boosts the whole tab.** It works on the tab's sound rather than on the page, so players, embeds and games all count.
 - **0 to 600%.** Drag, scroll, use the arrow keys, or press a mark. Mute and reset are one click. Each tab has its own volume.
-- **Limits distortion.** A limiter holds back peaks that would otherwise clip.
+- **Loud without the crackle.** Peaks are rounded off gently instead of being cut.
 - **Moves with the sound.** What is playing moves inside the slider. Reduced motion is respected.
 - **Keeps full screen working**, which boosting a tab would otherwise break.
 - **Lets go.** Press **Normal** and the extension stops touching the tab.
@@ -44,7 +44,9 @@ minified. [Check it yourself](SECURITY.md#check-it-yourself) in a few minutes.
 
 - The browser marks a boosted tab as being captured. That is the browser being honest about how this works.
 - Only one extension can use a tab's sound at a time.
-- Boosting can't add what isn't there: a very quiet recording gets its noise louder too.
+- The percentage is how much the sound is amplified. Quiet sound gets the full effect. Sound that is already as loud as
+  the computer can play gains less, because nothing can go past full volume. That is true of every booster.
+- Boosting a very quiet recording makes its noise louder too.
 - Browsers require **Developer mode** to stay on for extensions that do not come from a store, and may remind you about it.
 - The first **Load unpacked** cannot be automated without tampering with the browser, so it is not.
 - Tested in Chrome and Edge. Brave, Vivaldi and Opera should work but have not been tested.

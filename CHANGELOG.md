@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). The section of a version becomes its release notes.
 
+## 1.0.1 - 2026-12-25
+
+- Boosting is clearly louder, most of all on music and videos that are loud already. The limiter used to undo much of it.
+
 ## 1.0.0 - 2026-12-25
 
 The first release.

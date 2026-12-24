@@ -4,19 +4,39 @@
 const tabs = new Map(); // tabId -> { stream, context, gain, meter, volume }
 const windows = new Map(); // tabId -> how its window was before full screen, kept for background.js
 
-// source -> gain (the volume) -> limiter (holds back peaks that would distort) -> trim -> speakers
+const db = (value) => 10 ** (value / 20);
+
+// The rounding curve: untouched up to 0.6, then bending ever more gently towards 0.94, never past it.
+const RANGE = 8; // the loudest input the curve covers, as a multiple of full volume
+const curve = Float32Array.from({ length: 16385 }, (_, i) => {
+  const x = (i / 8192 - 1) * RANGE;
+  const over = Math.abs(x) - 0.6;
+  return over <= 0 ? x : Math.sign(x) * (0.6 + 0.34 * Math.tanh(over / 0.34));
+});
+
+// source -> gain (the volume) -> limiter -> rounding -> speakers
+// The limiter alone would turn loud music straight back down. So it only steps in 6 dB above full
+// volume, and the peaks in between are rounded off, which the ear hears as louder, not as broken.
 function connect(context, source, volume) {
   const gain = new GainNode(context, { gain: volume / 100 });
+  const before = new GainNode(context, { gain: db(-12) });
   const limiter = new DynamicsCompressorNode(context, {
-    threshold: -2,
+    threshold: -6,
     knee: 0,
     ratio: 20,
     attack: 0.003,
-    release: 0.25,
+    release: 0.1,
   });
-  // The browser's compressor makes everything 1.14 dB louder. Take that back, so 100% is exactly 100%.
-  const trim = new GainNode(context, { gain: 10 ** (-1.14 / 20) });
-  source.connect(gain).connect(limiter).connect(trim).connect(context.destination);
+  // Undoes `before`, and the 3.42 dB that the browser's compressor adds with these settings.
+  const after = new GainNode(context, { gain: db(12 - 3.42) / RANGE });
+  const rounding = new WaveShaperNode(context, { curve, oversample: "4x" });
+  source
+    .connect(gain)
+    .connect(before)
+    .connect(limiter)
+    .connect(after)
+    .connect(rounding)
+    .connect(context.destination);
   return gain;
 }
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BoostTab: Volume Booster",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8EeRHmMJNDCZgG1oL/Z8ZN+nMdzMuY89Yi2GmHO3ZX7SolxZAt7oRrSXVt150Q1G66P4J8zxOaWhZ8EwsxIGAevPAZRrv1+O1Adb+wqofaLKqXgCxgk1XzCTV5OssKlI4a3Ip2iJh1Q2YsM6bKWURIGSWeQb4QDl2rnSc6TTfFLtBkI5W92EumKViSpGSqrseChaEzhTqRksKf0DIMzjKX84LoswV2MGyzXJyBobm/EzTzS+YoiovJC6C5tdBZwrDgcSNIEiB2EOabppZ7zo1Z22E2k2oV1uH1kGTzOLNqCGew1HqV6cfHssRXyR709H3pe8fsNqKxc00gj43PPKMwIDAQAB",
   "description": "Volume booster for any tab, up to 600%. No tracking, no ads, no network access.",
   "minimum_chrome_version": "116",

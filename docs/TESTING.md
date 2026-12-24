@@ -9,7 +9,7 @@
 | `npm run shots` | Pictures for the README, no checks |
 
 Suites: `sound` (measured loudness, popup, keyboard, dragging, quick clicks), `tabs` (several tabs, closing, reopening,
-no network), `limits` (clipping, untouched normal sound, a tab that is taken), `fullscreen`,
+no network), `limits` (clipping, loudness gained on loud music, untouched normal sound, a tab that is taken), `fullscreen`,
 `update` (new files on disk are taken over, but never while a tab is boosted).
 
 The toolbar button is pressed for real, because only that grants access to a tab. The test tone is too quiet to hear.
