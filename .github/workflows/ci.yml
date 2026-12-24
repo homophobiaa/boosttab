@@ -30,3 +30,19 @@ jobs:
       - run: npm run e2e
         env:
           BROWSER: ${{ matrix.browser }}
+  windows:
+    name: Installer
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run: { shell: pwsh }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Get test modules
+        run: |
+          foreach ($m in 'PSScriptAnalyzer', 'Pester') { Install-Module $m -Scope CurrentUser -Force -SkipPublisherCheck }
+      - run: npm run test:windows

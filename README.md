@@ -10,14 +10,19 @@ send your data anywhere.
 
 ## Install
 
-Chrome, Edge or another Chromium browser, version 116 or newer.
+Windows 10 or 11, a Chromium browser (Edge, Chrome, Brave, Vivaldi, Opera or Opera GX), and
+[PowerShell 7.4 or newer](https://aka.ms/powershell). In PowerShell 7:
 
-1. Download `boosttab-X.Y.Z.zip` from the [latest release](https://github.com/homophobiaa/boosttab/releases/latest)
-   and unpack it somewhere it can stay.
-2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-3. Choose **Load unpacked** and pick the folder.
+```powershell
+irm https://github.com/homophobiaa/boosttab/releases/latest/download/install.ps1 | iex
+```
 
-Updating, removing and help: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+The installer verifies the release, sets up automatic updates and asks which of your browsers should have BoostTab.
+Each then needs one step by hand, once: turn on **Developer mode**, choose **Load unpacked** and paste the folder.
+The installer copies what you need and tells you when. A double-click installer, Mac and Linux, and removal are in
+[docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+**Updates** arrive on their own from GitHub Releases, verified against a signature. See [docs/UPDATES.md](docs/UPDATES.md).
 
 ## What it does
 
@@ -28,7 +33,7 @@ Updating, removing and help: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 - **Keeps full screen working**, which boosting a tab would otherwise break.
 - **Lets go.** Press **Normal** and the extension stops touching the tab.
 
-No ads, no account, no analytics, no network access. [What it can see, and why](PRIVACY.md).
+No ads, no account, no analytics, and the extension has no network access. [What it can see, and why](PRIVACY.md).
 
 ## Why trust it
 
@@ -40,7 +45,8 @@ minified. [Check it yourself](SECURITY.md#check-it-yourself) in a few minutes.
 - The browser marks a boosted tab as being captured. That is the browser being honest about how this works.
 - Only one extension can use a tab's sound at a time.
 - Boosting can't add what isn't there: a very quiet recording gets its noise louder too.
-- An unpacked extension needs **Developer mode** to stay on, and doesn't update itself.
+- Browsers require **Developer mode** to stay on for extensions that do not come from a store, and may remind you about it.
+- The first **Load unpacked** cannot be automated without tampering with the browser, so it is not.
 - Tested in Chrome and Edge. Brave, Vivaldi and Opera should work but have not been tested.
 
 **Mind your ears.** 600% is loud. Turn it up gradually, especially with headphones.
@@ -53,10 +59,11 @@ Node 22 and Chrome or Edge. There is no build step: load `extension/` directly.
 npm ci
 npm run check      # lint, and proof that permissions and files are what the docs say
 npm run e2e        # a real browser with a throwaway profile
+npm run test:windows
 ```
 
 [Contributing](CONTRIBUTING.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md) · [Testing](docs/TESTING.md) ·
 [Releasing](docs/RELEASE.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-Free software under the [GNU General Public License, version 3](LICENSE). From the maker of [LucidTab](https://github.com/homophobiaa/lucidtab). Not affiliated with any
-browser maker.
+Free software under the [GNU General Public License, version 3](LICENSE). From the maker of
+[LucidTab](https://github.com/homophobiaa/lucidtab). Not affiliated with any browser maker.

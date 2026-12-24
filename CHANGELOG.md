@@ -10,4 +10,5 @@ The first release.
 - A limiter that holds back distortion.
 - Bars that move with the sound, in light and dark.
 - Full screen video keeps working while a tab is boosted.
+- An installer, signed automatic updates and an uninstaller for Windows.
 - Three permissions, no network access, nothing stored.

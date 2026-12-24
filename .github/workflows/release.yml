@@ -12,6 +12,7 @@ jobs:
     needs: checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    environment: release # holds the signing key; only version tags may use it
     permissions:
       contents: write
       id-token: write
@@ -26,11 +27,13 @@ jobs:
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           node scripts/validate.mjs
           node scripts/release-notes.mjs "$v" > notes.md
-      - name: Package
-        run: |
-          mkdir release
-          git archive --format=zip --mtime="$(git log -1 --format=%cI)" --add-file=LICENSE \
-            -o "release/boosttab-${GITHUB_REF_NAME#v}.zip" HEAD:extension
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - name: Package and sign
+        run: npm run package
+        env:
+          BOOSTTAB_SIGNING_KEY: ${{ secrets.BOOSTTAB_SIGNING_KEY }}
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with: { subject-path: 'release/*' }
       - name: Publish
@@ -39,3 +42,29 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
             --title "BoostTab ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+  try:
+    name: Install the published release for real
+    needs: publish
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run: { shell: pwsh }
+    steps:
+      - name: Install with the line from the README
+        run: |
+          '' | pwsh -NoProfile -Command "irm https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/install.ps1 | iex"
+          $root = "$env:LOCALAPPDATA\BoostTab"
+          $have = (Get-Content "$root\extension\manifest.json" -Raw | ConvertFrom-Json).version
+          if ("v$have" -ne $env:GITHUB_REF_NAME) { throw "Installed $have" }
+          Get-ScheduledTask -TaskName 'BoostTab Update'
+          $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'BoostTab'
+          if ((Get-ChildItem $menu -Filter *.lnk).Count -ne 2) { throw 'Start menu entries are missing' }
+      - name: Check for updates
+        run: |
+          '' | pwsh -NoProfile -File "$env:LOCALAPPDATA\BoostTab\updater\update.ps1" -Manual
+          if ($LASTEXITCODE) { throw 'The updater failed' }
+      - name: Uninstall
+        run: |
+          '' | pwsh -NoProfile -File "$env:LOCALAPPDATA\BoostTab\updater\uninstall.ps1" -Yes
+          if (Test-Path "$env:LOCALAPPDATA\BoostTab") { throw 'Files were left behind' }
+          if (Get-ScheduledTask -TaskName 'BoostTab Update' -ErrorAction SilentlyContinue) { throw 'The task was left behind' }
