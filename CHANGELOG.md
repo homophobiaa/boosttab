@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). The section of a version becomes its release notes.
 
-## 1.0.0 - 2026-12-24
+## 1.0.0 - 2026-12-25
 
 The first release.
 
